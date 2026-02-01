@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  telegram-summarizer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: telegram-summarizer
+    # Используем host network для доступа к Telegram API
+    # Это необходимо, так как Telegram API может блокировать подключения из изолированных Docker сетей
+    network_mode: host
+    env_file:
+      - .env
+    volumes:
+      # Монтируем папку с сессиями для сохранения между перезапусками
+      - ./sessions:/app/sessions
+      # Монтируем БД для сохранения данных
+      - ./summaries.db:/app/summaries.db
+    restart: unless-stopped
+    # DNS настройки для лучшей работы с Telegram
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    # Дополнительные настройки для работы с Telegram
+    extra_hosts:
+      - "dc1.telegram.org:149.154.175.50"
+      - "dc2.telegram.org:149.154.167.51"
+      - "dc3.telegram.org:149.154.175.100"
+      - "dc4.telegram.org:149.154.167.92"
+      - "dc5.telegram.org:91.108.56.130"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+

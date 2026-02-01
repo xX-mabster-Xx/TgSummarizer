@@ -1,0 +1,23 @@
+# FastAPI и сервер
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic
+pydantic-settings
+
+# Telegram
+telethon==1.34.0
+
+# AI Providers
+openai>=1.3.0
+httpx>=0.25.1
+
+# CORS
+python-multipart==0.0.6
+
+# QR Code generation
+qrcode[pil]==7.4.2
+
+# Database
+sqlalchemy>=2.0.35
+aiosqlite>=0.20.0
+
